@@ -178,8 +178,7 @@ class WhitelistQueue {
         // Send response if socket is still open (best-effort)
         if (message.socket) {
             try {
-                await sendResponse(message.socket, response);
-                return;
+                sendResponse(message.socket, response);
             } catch (socketError: any) {
                 console.error(`Socket error sending final response: ${socketError?.message ?? String(socketError)}`);
                 // Continue even if socket is closed
